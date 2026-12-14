@@ -1,0 +1,53 @@
+run:
+  id: mnist-mlp-baseline
+  status: planned
+  git_commit: null # Record the git commit hash when run.
+  seed: 42
+
+data:
+  name: MNIST
+  source_version: null # Record the exact source/version when downloaded.
+  training_split:
+    source: official_train
+    examples: 60000
+    training_examples: 55000
+    validation_examples: 5000
+    stratified: true
+    seed: 42
+  test_split:
+    source: official_test
+    examples: 10000
+    evaluate_once_after_model_selection: true
+  preprocessing:
+    flatten_to: 784
+    scale_pixel_values_to: [0.0, 1.0]
+  target: integer_class_label
+  classes: 10
+
+model:
+  layers:
+    - type: Dense
+      in_features: 784
+      out_features: 32
+    - type: ReLU
+    - type: Dense
+      in_features: 32
+      out_features: 10
+  output: logits
+
+loss: CrossEntropyWithLogits
+
+optimizer:
+  name: SGD
+  learning_rate: 0.01
+
+training:
+  batch_size: 64
+  epochs: 5
+  shuffle_each_epoch: true
+
+evaluation:
+  after_each_epoch: [training, validation]
+  metrics:
+    accuracy: correct_predictions / example_count
+    mean_loss: sample_weighted_mean_cross_entropy
