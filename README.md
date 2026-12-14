@@ -77,15 +77,3 @@ Adam, convolution, flattening, advanced RNG, serialization and parallelism are n
 3. Run `make test`; read `tensor.hpp`, `tensor.cpp` and `test_tensor.cpp` as the one simple coding example.
 4. Each task owner creates their own branch from `main`, writes implementation and tests, then opens a pull request and requests a teammate review. Never push directly to `main`.
 5. Follow [roadmap](docs/roadmap.md): working MLP, MNIST, then a selected extension.
-
-## Publish to GitHub
-
-Create an empty repository under the team's chosen owner, then run:
-
-```sh
-git init -b main
-git add .
-git commit -m "chore: initialize neural network starter"
-git remote add origin <your-repository-url>
-git push -u origin main
-```# nn-from-scratch-with-cpp
