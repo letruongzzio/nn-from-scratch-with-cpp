@@ -2,7 +2,7 @@
 
 Université Grenoble Alpes · Master 1 AM · 2026–2027
 
-A small, application-independent neural-network project in C++17 using only the standard library. MNIST is the planned baseline; further applications will be chosen by the team. This is a **starter for student implementation**, not a working neural-network framework.
+A small, application-independent neural-network project in C++17 using only the standard library. MNIST is the planned baseline; further applications will be chosen by the team.
 
 ## Quick start
 
@@ -14,17 +14,6 @@ make test     # run the single Tensor example test
 make debug    # Debug build and test
 make clean    # remove local builds
 ```
-
-Without Make:
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 2 --config Release
-cd build
-ctest -C Release --output-on-failure
-```
-
-Only basic Tensor storage is implemented as a style example. All other `.cpp` files contain includes and TODO comments only; calling an unimplemented method will cause a linker error. No model can train yet. The initial test passing confirms only the example storage behavior.
 
 ## Repository map
 
@@ -45,30 +34,6 @@ Only basic Tensor storage is implemented as a style example. All other `.cpp` fi
 | `.gitignore` | Excludes generated outputs, local data and editor files |
 | `.editorconfig`, `.clang-format` | Consistent indentation and optional formatting |
 | `CONTRIBUTING.md` | Mandatory team workflow and C++ style |
-
-## Files and features
-
-Each header has a matching `.cpp` in `src/`, except abstract interfaces whose pure virtual methods need no body. The following list is a proposed starting scope, not an assignment of completed code.
-
-| Module / file | Responsibility | Status |
-|---|---|---|
-| `core/tensor` | Shape, basic storage and flat indexing | Minimal example only |
-| `core/parameter` | Trainable values and their gradients | TODO |
-| `core/operations` | Matrix multiplication, transpose, row operations | TODO |
-| `core/initializers` | Reproducible random weight initialization | TODO |
-| `layers/layer.hpp` | Abstract forward/backward/parameter interface | Declaration |
-| `layers/dense` | Fully connected layer | TODO |
-| `activations/relu`, `sigmoid`, `tanh` | Nonlinear transformations | TODO |
-| `losses/loss.hpp` | Abstract loss interface | Declaration |
-| `losses/mse`, `cross_entropy` | Regression and classification loss | TODO |
-| `optimizers/optimizer` | Abstract update rule and gradient clearing | TODO |
-| `optimizers/sgd` | Basic gradient descent | TODO |
-| `models/sequential` | Compose layers in order | TODO |
-| `data/dataset.hpp` | Abstract indexed sample access | Declaration |
-| `data/in_memory_dataset`, `dataloader` | Sample storage and mini-batches | TODO |
-| `training/trainer`, `metrics` | Training/evaluation and accuracy | TODO |
-
-Adam, convolution, flattening, advanced RNG, serialization and parallelism are not predesigned. Add them only after the team studies and agrees on them.
 
 ## Start here as a team
 
