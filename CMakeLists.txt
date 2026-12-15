@@ -33,7 +33,13 @@ else()
 endif()
 
 enable_testing()
+
 # Register another test by adding the same three lines with its own name.
+
 add_executable(test_tensor tests/test_tensor.cpp)
 target_link_libraries(test_tensor PRIVATE nn)
 add_test(NAME test_tensor COMMAND test_tensor)
+
+add_executable(test_dense tests/test_dense.cpp)
+target_link_libraries(test_dense PRIVATE nn)
+add_test(NAME test_dense COMMAND test_dense)
