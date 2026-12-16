@@ -34,7 +34,6 @@ Tensor Dense::forward(const Tensor& input, bool training) {
     return output;
 }
 
-
 /**
  * Let L be the loss, X the input, W the weights, and G = dL/dY the gradient
  * with respect to the layer output Y. For a batch:

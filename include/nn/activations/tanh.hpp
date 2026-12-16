@@ -8,6 +8,9 @@ using namespace std;
 
 /** @brief Hyperbolic tangent activation. */
 class Tanh : public Layer {
+private:
+    Tensor output_cache_;
+    bool has_cache_ = false;
 public:
     /** @copydoc Layer::forward */
     Tensor forward(const Tensor& input, bool training);
@@ -17,9 +20,6 @@ public:
 
     /** @copydoc Layer::parameters */
     vector<Parameter*> parameters();
-
-private:
-    // TODO: decide what values to save for the backward pass.
 };
 
 } // namespace nn
