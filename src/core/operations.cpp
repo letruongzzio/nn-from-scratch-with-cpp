@@ -100,6 +100,6 @@ Tensor sum_rows(const Tensor& matrix) {
     return result;
 }
 
-
+// Test_operations needs to be created to finish this part
 
 } // namespace nn
