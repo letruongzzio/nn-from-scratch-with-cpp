@@ -41,6 +41,7 @@ Tensor ReLU::backward(const Tensor& grad_output) {
 }
 
 vector<Parameter*> ReLU::parameters() {
+    // ReLU has no trainable parameters
     return vector<Parameter*>();
 }
 
