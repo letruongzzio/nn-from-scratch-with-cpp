@@ -50,7 +50,7 @@ Tensor transpose(const Tensor& input) {
         }
     }
 
-    return result; 
+    return result; }
 
 
 
