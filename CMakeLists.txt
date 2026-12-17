@@ -43,3 +43,7 @@ add_test(NAME test_tensor COMMAND test_tensor)
 add_executable(test_dense tests/test_dense.cpp)
 target_link_libraries(test_dense PRIVATE nn)
 add_test(NAME test_dense COMMAND test_dense)
+
+add_executable(test_activations tests/test_activations.cpp)
+target_link_libraries(test_activations PRIVATE nn)
+add_test(NAME test_activations COMMAND test_activations)
