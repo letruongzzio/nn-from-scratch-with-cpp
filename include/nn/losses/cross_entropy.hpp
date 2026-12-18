@@ -16,6 +16,7 @@ public:
     Tensor backward();
 
 private:
+    Tensor cross_grad;
     // TODO: decide which intermediate values to store.
 };
 
