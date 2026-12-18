@@ -19,10 +19,12 @@ assert(lhs_shape.size() == 2);
     Tensor final({rows, colmn}, 0.0);
     
     for (size_t i=0 ; i<rows ;i++){                                              // the general coeff for C=A*B is c_ij = sum(a_ik * b_kj)
-        for (size_t j=0 ; j<colmn; j++){                                                  
+        for (size_t j=0 ; j<colmn; j++){  
+            double sum = 0.0;
             for (size_t k = 0; k < lhs_shape[1]; k++) {                             
                 double a = lhs.get(i * lhs_shape[1] + k);                        //formula of the flat  index for a matrix (M,N) is i*N + j 
                 double b = rhs.get(k * colmn + j);
+                
                 sum += a * b;
             }
             final.set(i * colmn + j, sum);
@@ -31,7 +33,7 @@ assert(lhs_shape.size() == 2);
 
 return final;
 }
-// This func has an o(n^3) time complexity ,  we can still optimize it by changing the order of indexes to have a better usage of the cpu power but it would imply to modify the privacy of values
+// This func has an o(mkn^3) time complexity ,  we can still optimize it by changing the order of indexes to have a better usage of the cpu power but it would imply to modify the privacy of values
 
 
 Tensor transpose(const Tensor& input) {
