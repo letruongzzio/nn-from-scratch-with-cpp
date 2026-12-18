@@ -37,3 +37,7 @@ enable_testing()
 add_executable(test_tensor tests/test_tensor.cpp)
 target_link_libraries(test_tensor PRIVATE nn)
 add_test(NAME test_tensor COMMAND test_tensor)
+
+add_executable(test_operations tests/test_operations.cpp)
+target_link_libraries(test_operations PRIVATE nn)
+add_test(NAME test_operations COMMAND test_operations)
