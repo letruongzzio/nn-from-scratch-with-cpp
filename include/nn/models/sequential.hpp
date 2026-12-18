@@ -14,6 +14,7 @@ using namespace std;
 class Sequential : public Layer {
 private:
     vector<Layer*> layers_;
+    bool backward_ready_ = false;
 
 public:
     /**
@@ -23,7 +24,7 @@ public:
     void add(Layer& layer);
 
     /** @copydoc Layer::forward */
-    Tensor forward(const Tensor& input, bool training);
+    Tensor forward(const Tensor& input, bool training) ;
 
     /** @copydoc Layer::backward */
     Tensor backward(const Tensor& grad_output);
