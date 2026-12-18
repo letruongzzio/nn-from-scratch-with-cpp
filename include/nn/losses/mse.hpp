@@ -16,9 +16,11 @@ public:
     Tensor backward();
 
 private:
+    Tensor difference;
+    bool has_cache_ = false;
     // TODO: decide which intermediate values to store.
 };
 
-} // namespace nn
+}
 
 #endif

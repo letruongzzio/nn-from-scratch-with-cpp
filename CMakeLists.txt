@@ -37,8 +37,6 @@ enable_testing()
 add_executable(test_tensor tests/test_tensor.cpp)
 target_link_libraries(test_tensor PRIVATE nn)
 add_test(NAME test_tensor COMMAND test_tensor)
-<<<<<<< Updated upstream
-=======
 
 add_executable(test_mse tests/test_mse.cpp)
 target_link_libraries(test_mse PRIVATE nn)
@@ -47,4 +45,3 @@ add_test(NAME test_mse COMMAND test_mse)
 add_executable(test_cross_entropy tests/test_cross_entropy.cpp)
 target_link_libraries(test_cross_entropy PRIVATE nn)
 add_test(NAME test_cross_entropy COMMAND test_cross_Entropy)
->>>>>>> Stashed changes

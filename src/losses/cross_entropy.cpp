@@ -61,10 +61,14 @@ using namespace std;
             }
             cross_entropy += log(sum_exp) - (prediction.get(i * n_class + y) - max_neu);
         }
+        has_cache_ = true;
         return cross_entropy / static_cast<double>(n_sample);
     }
 
 Tensor CrossEntropyWithLogits::backward() {
+    if (!has_cache_) {
+        throw logic_error("backward() called before forward().");
+    }
     return cross_grad;
 }
 } // namespace nn

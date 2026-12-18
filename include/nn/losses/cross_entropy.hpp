@@ -17,6 +17,7 @@ public:
 
 private:
     Tensor cross_grad;
+    bool has_cache_ = false;
     // TODO: decide which intermediate values to store.
 };
 
