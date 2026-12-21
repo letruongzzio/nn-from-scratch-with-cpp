@@ -109,4 +109,76 @@ int main() {
     cout << "PASS: sum_rows" << endl;
 
     return 0;
+    // 5. Test operator+ / operator- / scalar * / hadamard
+    Tensor x({2, 2});
+    x.set(0, 1.0);
+    x.set(1, 2.0);
+    x.set(2, 3.0);
+    x.set(3, 4.0);
+
+    Tensor y({2, 2});
+    y.set(0, 5.0);
+    y.set(1, -1.0);
+    y.set(2, 0.0);
+    y.set(3, 2.0);
+
+    vector<size_t> expected_xy_shape = {2, 2};
+
+    Tensor sum_xy = x + y;
+    vector<double> expected_sum_xy = {6.0, 1.0, 3.0, 6.0};
+    if (sum_xy.shape() != expected_xy_shape) {
+        cerr << "FAIL: operator+ shape" << endl;
+        return 1;
+    }
+    for (size_t i = 0; i < expected_sum_xy.size(); i++) {
+        if (!(abs(sum_xy.get(i) - expected_sum_xy[i]) < 1e-8)) {
+            cerr << "FAIL: operator+" << endl;
+            return 1;
+        }
+    }
+    cout << "PASS: operator+" << endl;
+
+    Tensor diff_xy = x - y;
+    vector<double> expected_diff_xy = {-4.0, 3.0, 3.0, 2.0};
+    if (diff_xy.shape() != expected_xy_shape) {
+        cerr << "FAIL: operator- shape" << endl;
+        return 1;
+    }
+    for (size_t i = 0; i < expected_diff_xy.size(); i++) {
+        if (!(abs(diff_xy.get(i) - expected_diff_xy[i]) < 1e-8)) {
+            cerr << "FAIL: operator-" << endl;
+            return 1;
+        }
+    }
+    cout << "PASS: operator-" << endl;
+
+    Tensor scaled_right = x * 2.5;
+    Tensor scaled_left = 2.5 * x;
+    vector<double> expected_scaled = {2.5, 5.0, 7.5, 10.0};
+    if (scaled_right.shape() != expected_xy_shape || scaled_left.shape() != expected_xy_shape) {
+        cerr << "FAIL: scalar operator* shape" << endl;
+        return 1;
+    }
+    for (size_t i = 0; i < expected_scaled.size(); i++) {
+        if (!(abs(scaled_right.get(i) - expected_scaled[i]) < 1e-8) ||
+            !(abs(scaled_left.get(i) - expected_scaled[i]) < 1e-8)) {
+            cerr << "FAIL: scalar operator*" << endl;
+            return 1;
+        }
+    }
+    cout << "PASS: scalar operator*" << endl;
+
+    Tensor hadamard_xy = hadamard(x, y);
+    vector<double> expected_hadamard = {5.0, -2.0, 0.0, 8.0};
+    if (hadamard_xy.shape() != expected_xy_shape) {
+        cerr << "FAIL: hadamard shape" << endl;
+        return 1;
+    }
+    for (size_t i = 0; i < expected_hadamard.size(); i++) {
+        if (!(abs(hadamard_xy.get(i) - expected_hadamard[i]) < 1e-8)) {
+            cerr << "FAIL: hadamard" << endl;
+            return 1;
+        }
+    }
+    cout << "PASS: hadamard" << endl;
 }
