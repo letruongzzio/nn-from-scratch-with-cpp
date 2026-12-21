@@ -101,6 +101,50 @@ Tensor sum_rows(const Tensor& matrix) {
 
     return result;
 }
+Tensor operator+(const Tensor& lhs, const Tensor& rhs) {
+    assert(lhs.shape() == rhs.shape());
+
+    Tensor result(lhs.shape(), 0.0);
+    for (size_t i = 0; i < lhs.size(); i++) {
+        result.set(i, lhs.get(i) + rhs.get(i));
+    }
+    return result;
+}
+
+Tensor operator-(const Tensor& lhs, const Tensor& rhs) {
+    assert(lhs.shape() == rhs.shape());
+
+    Tensor result(lhs.shape(), 0.0);
+    for (size_t i = 0; i < lhs.size(); i++) {
+        result.set(i, lhs.get(i) - rhs.get(i));
+    }
+    return result;
+}
+Tensor operator*(const Tensor& tensor, double scalar) {
+    Tensor result(tensor.shape(), 0.0);
+
+    for (size_t i = 0; i < tensor.size(); i++) {
+        result.set(i, tensor.get(i) * scalar);
+    }
+
+    return result;
+}
+
+Tensor operator*(double scalar, const Tensor& tensor) {
+    return tensor * scalar;
+}
+
+Tensor hadamard(const Tensor& lhs, const Tensor& rhs) {
+    assert(lhs.shape() == rhs.shape());
+
+    Tensor result(lhs.shape(), 0.0);
+
+    for (size_t i = 0; i < lhs.size(); i++) {
+        result.set(i, lhs.get(i) * rhs.get(i));
+    }
+
+    return result;
+}
 
 // Test_operations needs to be created to finish this part
 
