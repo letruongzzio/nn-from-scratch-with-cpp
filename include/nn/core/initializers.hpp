@@ -6,16 +6,12 @@
 namespace nn {
 using namespace std;
 
-
 /**
- * @brief Initializes 2D weights ([fan_in, fan_out]) using Xavier uniform or He normal.
- * @param weights Tensor to modify in place.
+ * @brief Initializes weights with a small random distribution (strategy to be agreed).
+ * @param weights Tensor to modify.
  * @param seed Seed for reproducible initialization.
- * @param type Initialization strategy (defaults to InitType::Xavier).
  */
-void initialize_weights(Tensor& weights,
-                        unsigned int seed,
-                        InitType type = InitType::Xavier);
+void initialize_weights(Tensor& weights, unsigned int seed);
 
 } // namespace nn
 
