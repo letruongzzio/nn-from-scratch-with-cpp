@@ -6,13 +6,6 @@
 namespace nn {
 using namespace std;
 
-/**
- * @brief Supported weight initialization strategies.
- */
-enum class InitType {
-    Xavier,
-    He
-};
 
 /**
  * @brief Initializes 2D weights ([fan_in, fan_out]) using Xavier uniform or He normal.
