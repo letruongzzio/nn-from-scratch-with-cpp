@@ -5,7 +5,13 @@
 
 namespace nn {
 using namespace std;
-
+/**
+ * @brief Supported weight initialization strategies.
+ */
+enum class InitType {
+    Xavier,
+    He
+};
 /**
  * @brief Initializes weights with a small random distribution (strategy to be agreed).
  * @param weights Tensor to modify.
