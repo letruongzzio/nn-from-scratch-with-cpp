@@ -88,36 +88,36 @@ int main() {
 
     cout << "PASS: Parseval theorem (4x4)" << endl;
 
-    // 4. Magnitude and log_magnitude
-    Tensor mag = magnitude(spectrum);
-    Tensor log_mag = log_magnitude(spectrum);
+    // 4. modulus and log_mod
+    Tensor mod_spec = modulus(spectrum);
+    Tensor log_mod_spec = log_mod(spectrum);
 
-    if (mag.shape() != expected_shape || log_mag.shape() != expected_shape) {
-        cerr << "FAIL: magnitude / log_magnitude shape" << endl;
+    if (mod_spec.shape() != expected_shape || log_mod_spec.shape() != expected_shape) {
+        cerr << "FAIL: modulus / log_mod shape" << endl;
         return 1;
     }
 
-    for (size_t i = 0; i < mag.size(); i++) {
+    for (size_t i = 0; i < mod_spec.size(); i++) {
         double expected_m = sqrt(expected_real[i] * expected_real[i] +
                                  expected_imag[i] * expected_imag[i]);
         double expected_lm = log1p(expected_m);
-        if (!(abs(mag.get(i) - expected_m) < kTol) ||
-            !(abs(log_mag.get(i) - expected_lm) < kTol)) {
-            cerr << "FAIL: magnitude / log_magnitude at index " << i << endl;
+        if (!(abs(mod_spec.get(i) - expected_m) < kTol) ||
+            !(abs(log_mod_spec.get(i) - expected_lm) < kTol)) {
+            cerr << "FAIL: modulus / log_mod at index " << i << endl;
             return 1;
         }
     }
 
-    if (!(abs(mag.get(0) - 2.5) < kTol) || !(abs(mag.get(10) - 0.0) < kTol) ||
-        !(abs(log_mag.get(0) - log(3.5)) < kTol) || !(abs(log_mag.get(10) - 0.0) < kTol)) {
-        cerr << "FAIL: magnitude / log_magnitude spot checks" << endl;
+    if (!(abs(mod_spec.get(0) - 2.5) < kTol) || !(abs(mod_spec.get(10) - 0.0) < kTol) ||
+        !(abs(log_mod_spec.get(0) - log(3.5)) < kTol) || !(abs(log_mod_spec.get(10) - 0.0) < kTol)) {
+        cerr << "FAIL: modulus / log_mod spot checks" << endl;
         return 1;
     }
 
-    cout << "PASS: magnitude and log_magnitude" << endl;
+    cout << "PASS: modulus and log_mod" << endl;
 
     // 5. fftshift on 4x4 (DC at (0, 0) moves to (2, 2), i.e., flat index 10)
-    Tensor shifted = fftshift(mag);
+    Tensor shifted = fftshift(mod_spec);
     if (shifted.shape() != expected_shape) {
         cerr << "FAIL: fftshift 4x4 shape" << endl;
         return 1;
@@ -127,7 +127,7 @@ int main() {
         for (size_t c = 0; c < 4; c++) {
             size_t sr = (r + 2) % 4;
             size_t sc = (c + 2) % 4;
-            if (!(abs(shifted.get(sr * 4 + sc) - mag.get(r * 4 + c)) < kTol)) {
+            if (!(abs(shifted.get(sr * 4 + sc) - mod_spec.get(r * 4 + c)) < kTol)) {
                 cerr << "FAIL: fftshift 4x4 values" << endl;
                 return 1;
             }
@@ -143,9 +143,9 @@ int main() {
 
     // 6. apply_frequency_mask (identity mask and DC removal mask)
     Tensor ones_mask({4, 4}, 1.0);
-    Tensor masked_all = apply_frequency_mask(mag, ones_mask);
-    for (size_t i = 0; i < mag.size(); i++) {
-        if (!(abs(masked_all.get(i) - mag.get(i)) < kTol)) {
+    Tensor masked_all = apply_frequency_mask(mod_spec, ones_mask);
+    for (size_t i = 0; i < mod_spec.size(); i++) {
+        if (!(abs(masked_all.get(i) - mod_spec.get(i)) < kTol)) {
             cerr << "FAIL: apply_frequency_mask identity" << endl;
             return 1;
         }
@@ -153,13 +153,13 @@ int main() {
 
     Tensor no_dc_mask({4, 4}, 1.0);
     no_dc_mask.set(0, 0.0);
-    Tensor masked_no_dc = apply_frequency_mask(mag, no_dc_mask);
+    Tensor masked_no_dc = apply_frequency_mask(mod_spec, no_dc_mask);
     if (!(abs(masked_no_dc.get(0) - 0.0) < kTol)) {
         cerr << "FAIL: apply_frequency_mask DC not zeroed" << endl;
         return 1;
     }
-    for (size_t i = 1; i < mag.size(); i++) {
-        if (!(abs(masked_no_dc.get(i) - mag.get(i)) < kTol)) {
+    for (size_t i = 1; i < mod_spec.size(); i++) {
+        if (!(abs(masked_no_dc.get(i) - mod_spec.get(i)) < kTol)) {
             cerr << "FAIL: apply_frequency_mask modified non-DC entry" << endl;
             return 1;
         }
@@ -209,7 +209,7 @@ int main() {
     }
 
     // For odd shape (3, 5), fftshift moves DC (0, 0) to (3/2, 5/2) = (1, 2)
-    Tensor rect_shifted = fftshift(magnitude(rect_spec));
+    Tensor rect_shifted = fftshift(modulus(rect_spec));
     if (!(abs(rect_shifted.get(1 * kCols + 2) - abs(expected_dc)) < kTol)) {
         cerr << "FAIL: 3x5 fftshift DC placement" << endl;
         return 1;
