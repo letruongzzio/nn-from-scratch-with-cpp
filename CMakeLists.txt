@@ -23,6 +23,7 @@ add_library(nn STATIC
     src/optimizers/sgd.cpp
     src/training/metrics.cpp
     src/training/trainer.cpp
+    src/fourier.cpp
 )
 target_include_directories(nn PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
@@ -37,3 +38,6 @@ enable_testing()
 add_executable(test_tensor tests/test_tensor.cpp)
 target_link_libraries(test_tensor PRIVATE nn)
 add_test(NAME test_tensor COMMAND test_tensor)
+add_executable(test_fourier tests/test_fourier.cpp)
+target_link_libraries(test_fourier PRIVATE nn)
+add_test(NAME test_fourier COMMAND test_fourier)

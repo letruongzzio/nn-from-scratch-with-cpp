@@ -36,6 +36,12 @@ Tensor add_row_vector(const Tensor& matrix, const Tensor& row);
  */
 Tensor sum_rows(const Tensor& matrix);
 
+Tensor operator+(const Tensor& lhs, const Tensor& rhs);
+Tensor operator-(const Tensor& lhs, const Tensor& rhs);
+
+Tensor operator*(const Tensor& tensor, double scalar);
+Tensor operator*(double scalar, const Tensor& tensor);
+Tensor hadamard(const Tensor& lhs, const Tensor& rhs);
 } // namespace nn
 
 #endif
