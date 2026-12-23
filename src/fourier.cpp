@@ -93,12 +93,12 @@ Tensor modulus(const ComplexSpectrum& spectrum) {
     return result;
 }
 
-Tensor log_modulus(const ComplexSpectrum& spectrum) {
-    Tensor mag = magnitude(spectrum);
-    Tensor result(mag.shape(), 0.0);
+Tensor log_mod(const ComplexSpectrum& spectrum) {
+    Tensor mod = modulus(spectrum);
+    Tensor result(mod.shape(), 0.0);
 
-    for (size_t i = 0; i < mag.size(); i++) {
-        result.set(i, log1p(mag.get(i)));
+    for (size_t i = 0; i < mod.size(); i++) {
+        result.set(i, log1p(mod.get(i)));
     }
 
     return result;
