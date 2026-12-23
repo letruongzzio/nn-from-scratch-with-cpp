@@ -78,7 +78,7 @@ size_t FourierTransform2D::cols() const {
     return cols_;
 }
 
-Tensor modulus(const ComplexSpectrum& spectrum) {
+Tensor module(const ComplexSpectrum& spectrum) {
     assert(spectrum.real.shape().size() == 2);
     assert(spectrum.real.shape() == spectrum.imag.shape());
 
@@ -94,7 +94,7 @@ Tensor modulus(const ComplexSpectrum& spectrum) {
 }
 
 Tensor log_mod(const ComplexSpectrum& spectrum) {
-    Tensor mod = modulus(spectrum);
+    Tensor mod = module(spectrum);
     Tensor result(mod.shape(), 0.0);
 
     for (size_t i = 0; i < mod.size(); i++) {

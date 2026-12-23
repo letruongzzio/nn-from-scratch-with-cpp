@@ -1,5 +1,5 @@
-#ifndef NN_FFT_FOURIER_HPP
-#define NN_FFT_FOURIER_HPP
+#ifndef NN_FOURIER_HPP
+#define NN_FOURIER_HPP
 
 #include "nn/core/tensor.hpp"
 #include <cstddef>
@@ -53,7 +53,7 @@ private:
 /**
  * @brief Computes |F(u, v)| = sqrt(Re^2 + Im^2) element-wise.
  */
-Tensor modulus(const ComplexSpectrum& spectrum);
+Tensor module(const ComplexSpectrum& spectrum);
 
 /**
  * @brief Computes log(1 + |F(u, v)|) element-wise.

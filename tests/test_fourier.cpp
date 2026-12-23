@@ -1,4 +1,4 @@
-#include "nn/fft/fourier.hpp"
+#include "nn/fourier.hpp"
 #include <cmath>
 #include <cstddef>
 #include <iostream>
@@ -88,12 +88,12 @@ int main() {
 
     cout << "PASS: Parseval theorem (4x4)" << endl;
 
-    // 4. modulus and log_mod
-    Tensor mod_spec = modulus(spectrum);
+    // 4. module and log_mod
+    Tensor mod_spec = module(spectrum);
     Tensor log_mod_spec = log_mod(spectrum);
 
     if (mod_spec.shape() != expected_shape || log_mod_spec.shape() != expected_shape) {
-        cerr << "FAIL: modulus / log_mod shape" << endl;
+        cerr << "FAIL: module / log_mod shape" << endl;
         return 1;
     }
 
@@ -103,18 +103,18 @@ int main() {
         double expected_lm = log1p(expected_m);
         if (!(abs(mod_spec.get(i) - expected_m) < kTol) ||
             !(abs(log_mod_spec.get(i) - expected_lm) < kTol)) {
-            cerr << "FAIL: modulus / log_mod at index " << i << endl;
+            cerr << "FAIL: module / log_mod at index " << i << endl;
             return 1;
         }
     }
 
     if (!(abs(mod_spec.get(0) - 2.5) < kTol) || !(abs(mod_spec.get(10) - 0.0) < kTol) ||
         !(abs(log_mod_spec.get(0) - log(3.5)) < kTol) || !(abs(log_mod_spec.get(10) - 0.0) < kTol)) {
-        cerr << "FAIL: modulus / log_mod spot checks" << endl;
+        cerr << "FAIL: module / log_mod spot checks" << endl;
         return 1;
     }
 
-    cout << "PASS: modulus and log_mod" << endl;
+    cout << "PASS: module and log_mod" << endl;
 
     // 5. fftshift on 4x4 (DC at (0, 0) moves to (2, 2), i.e., flat index 10)
     Tensor shifted = fftshift(mod_spec);
@@ -209,7 +209,7 @@ int main() {
     }
 
     // For odd shape (3, 5), fftshift moves DC (0, 0) to (3/2, 5/2) = (1, 2)
-    Tensor rect_shifted = fftshift(modulus(rect_spec));
+    Tensor rect_shifted = fftshift(module(rect_spec));
     if (!(abs(rect_shifted.get(1 * kCols + 2) - abs(expected_dc)) < kTol)) {
         cerr << "FAIL: 3x5 fftshift DC placement" << endl;
         return 1;
