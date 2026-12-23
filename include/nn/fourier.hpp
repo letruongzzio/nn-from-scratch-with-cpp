@@ -34,7 +34,7 @@ public:
 
     /**
      * @brief Computes the real part of the inverse 2D DFT for a spectrum [rows, cols].
-     
+     *        Exact for Hermitian-symmetric spectra coming from real images.
      */
     Tensor idft2d(const ComplexSpectrum& spectrum) const;
 
